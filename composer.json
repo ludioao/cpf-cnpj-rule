@@ -1,0 +1,48 @@
+{
+    "name": "pixelize/cpf-cnpj-rule",
+    "description": "Framework-agnostic CPF/CNPJ validator (incl. alphanumeric CNPJ) with Laravel rules.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.1"
+    },
+    "suggest": {
+        "illuminate/validation": "Use the Laravel rules (^10|^11|^12|^13)"
+    },
+    "autoload": {
+        "psr-4": {
+            "Pixelize\\CpfCnpj\\": "src/"
+        }
+    },
+    "scripts": {
+        "test": "pest"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Pixelize\\CpfCnpj\\Laravel\\CpfCnpjServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "require-dev": {
+        "pestphp/pest": "^5.3",
+        "orchestra/testbench": "^11.3"
+    },
+    "keywords": [
+        "cpf",
+        "cnpj",
+        "validation",
+        "laravel",
+        "brazil"
+    ],
+    "autoload-dev": {
+        "psr-4": {
+            "Pixelize\\CpfCnpj\\Tests\\": "tests/"
+        }
+    }
+}
