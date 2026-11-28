@@ -34,3 +34,14 @@ it('skips empty optional fields', function (string $name, object $rule) {
     expect(Validator::make(['doc' => null], ['doc' => ['nullable', $name]])->passes())->toBeTrue()
         ->and(Validator::make(['doc' => null], ['doc' => ['nullable', $rule]])->passes())->toBeTrue();
 })->with('rules');
+
+it('ships translations for pt_BR, es and falls back to en', function (string $locale, string $expected) {
+    app()->setLocale($locale);
+
+    expect(Validator::make(['doc' => '1'], ['doc' => 'cpf'])->errors()->first('doc'))->toBe($expected)
+        ->and(Validator::make(['doc' => '1'], ['doc' => [new Cpf]])->errors()->first('doc'))->toBe($expected);
+})->with([
+    'pt_BR' => ['pt_BR', 'O campo doc não é um CPF válido.'],
+    'es' => ['es', 'El campo doc no es un CPF válido.'],
+    'unknown locale' => ['fr', 'The doc must be a valid CPF.'],
+]);

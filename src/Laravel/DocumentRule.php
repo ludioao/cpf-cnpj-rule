@@ -7,10 +7,10 @@ use Illuminate\Contracts\Validation\ValidationRule;
 
 abstract class DocumentRule implements ValidationRule
 {
+    public const PACKAGE_LANG = 'cpf-cnpj::validation.';
+
     /** Validator::extend name, also the lang key (validation.<name>). */
     public const NAME = '';
-
-    public const MESSAGE = '';
 
     abstract public static function passes(mixed $value): bool;
 
@@ -18,7 +18,7 @@ abstract class DocumentRule implements ValidationRule
     {
         if (! static::passes($value)) {
             $key = 'validation.'.static::NAME;
-            $fail(trans()->has($key) ? $key : static::MESSAGE)->translate();
+            $fail(trans()->has($key) ? $key : self::PACKAGE_LANG.static::NAME)->translate();
         }
     }
 }

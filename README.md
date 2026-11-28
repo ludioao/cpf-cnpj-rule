@@ -66,9 +66,9 @@ $request->validate([
 
 ### Mensagens
 
-As mensagens usam as chaves `validation.cpf`, `validation.cnpj` e `validation.cpf_cnpj`. Se a chave não existir, uma mensagem padrão em inglês é usada (`The :attribute must be a valid CPF.`).
+O pacote traz traduções para `en`, `pt_BR` e `es`, escolhidas pelo `app()->getLocale()`. Outros idiomas usam o `fallback_locale` da aplicação (ou `en`).
 
-Para traduzir, adicione em `lang/pt_BR/validation.php`:
+Para sobrescrever, defina as chaves `cpf`, `cnpj` e `cpf_cnpj` em `lang/{locale}/validation.php` da aplicação (têm prioridade) ou publique em `lang/vendor/cpf-cnpj/{locale}/validation.php`:
 
 ```php
 'cpf'      => 'O campo :attribute não é um CPF válido.',
